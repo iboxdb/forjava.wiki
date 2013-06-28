@@ -1,4 +1,3 @@
-
 ### Supported Types
 
 <pre name="java">
