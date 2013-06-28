@@ -1,5 +1,4 @@
 
-
 ### Supported Types
 
 <pre name="java">
@@ -40,6 +39,4 @@ Object[]
 
  [IFunction:] =[F1,F2,F3]
  </nowiki>
-
-### Download
-[iBoxDB for Java Android](https://github.com/iboxdb/forjava/archive/master.zip)
+ 
