@@ -1,34 +1,32 @@
 ### Supported Types
+    boolean 
+    Boolean
+    byte 
+    Byte
+    char 
+    Character
+    short 
+    Short
+    int 
+    Integer
+    long 
+    Long
+    float
+    Float
+    double
+    Double
+    UUID
+    Date
+    //dynamic length @BoxLength(len)
+    BigDecimal
+    BigInteger
+    String
 
-<pre name="java">
-boolean 
-Boolean
-byte 
-Byte
-char 
-Character
-short 
-Short
-int 
-Integer
-long 
-Long
-float
-Float
-double
-Double
-UUID
-Date
-//dynamic length @BoxLength(len)
-BigDecimal
-BigInteger
-String
+    //Non-Indexable
+    byte[]
+    HashMap<String,Object>
+    Object[]
 
-//Non-Indexable
-byte[]
-HashMap<String,Object>
-Object[]
-</pre>
 
 ### Query
  <nowiki>
