@@ -36,4 +36,7 @@
 
  [IFunction:] =[F1,F2,F3]
  </nowiki>
+
+### License
+  [iBoxDB for java](https://github.com/iboxdb/forjava)  &  [iBoxDB for.net](http://iboxdb.codeplex.com/) are under [ms-pl](http://opensource.org/licenses/MS-PL)
  
