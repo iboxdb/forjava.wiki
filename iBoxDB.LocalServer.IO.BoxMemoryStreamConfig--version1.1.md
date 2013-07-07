@@ -1,4 +1,4 @@
-	   // iBoxDB.LocalServer.IO.BoxMemoryStreamConfig v1.1	
+	   // update iBoxDB.LocalServer.IO.BoxMemoryStreamConfig to v1.1
            public static class BoxMemoryStreamConfig_V11 extends DataBaseConfig {
 
 			private class BStream implements Stream {
