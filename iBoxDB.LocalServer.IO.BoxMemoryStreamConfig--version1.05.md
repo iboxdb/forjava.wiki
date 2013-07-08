@@ -1,5 +1,5 @@
-                // BoxMemoryStreamConfig v1.0 using single ByteBuffer, so it's not thread-safe    
-                // update iBoxDB.LocalServer.IO.BoxMemoryStreamConfig to v1.05, using byte[]
+                // iBoxDB.LocalServer.IO.BoxMemoryStreamConfig using single ByteBuffer, so it's not thread-safe    
+                // the following using byte[], it's thread-safe
            public static class BoxMemoryStreamConfig_V11 extends DataBaseConfig {
 
 			private class BStream implements Stream {
