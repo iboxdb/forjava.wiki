@@ -1,4 +1,3 @@
-
     MongoDB Server:mongodb-win32-i386-2.4.5  Client:mongo-java-driver-2.11.2.jar
     iBoxDB for Java v1.0
 
@@ -128,7 +127,7 @@
 								int id = (p * batchCount) + i;
 								box.insert("T1", T1.M(id, Integer.toString(id)));
 							}
-							box.bind("T1", (p * batchCount)).select();
+							//box.bind("T1", (p * batchCount)).select();
 							box.commit().Assert();
 						}
 						try (Box box = db.cube()) {
