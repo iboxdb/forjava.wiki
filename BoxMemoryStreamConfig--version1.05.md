@@ -1,5 +1,5 @@
-                // BoxMemoryStreamConfig v1.0 using single ByteBuffer, it's not thread-safe    
-                // the following using byte[], it's thread-safe, test example:[[Benchmark with MongoDB]]
+                // BoxMemoryStreamConfig v1.0 uses single ByteBuffer, it's not thread-safe    
+                // the following uses byte[], it's thread-safe, test example:[[Benchmark with MongoDB]]
            public static class BoxMemoryStreamConfig_V11 extends DataBaseConfig {
 
 			private class BStream implements Stream {
