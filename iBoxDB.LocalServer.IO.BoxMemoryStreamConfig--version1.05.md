@@ -1,4 +1,4 @@
-                // iBoxDB.LocalServer.IO.BoxMemoryStreamConfig using single ByteBuffer, so it's not thread-safe    
+                // iBoxDB.LocalServer.IO.BoxMemoryStreamConfig using single ByteBuffer, it's not thread-safe    
                 // the following using byte[], it's thread-safe, test example:[[Benchmark with MongoDB]]
            public static class BoxMemoryStreamConfig_V11 extends DataBaseConfig {
 
