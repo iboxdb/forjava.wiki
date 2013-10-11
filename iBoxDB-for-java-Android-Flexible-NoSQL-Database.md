@@ -38,5 +38,9 @@
  </nowiki>
 
 ### License
-  [iBoxDB for java](https://github.com/iboxdb/forjava)  &  [iBoxDB for.net](http://iboxdb.codeplex.com/) are under [ms-pl](http://opensource.org/licenses/MS-PL)
+  [ms-pl](http://opensource.org/licenses/MS-PL)
  
+### More
+   [iBoxDB for.net](http://iboxdb.codeplex.com/)
+ 
+   [iBoxDB for java](https://github.com/iboxdb/forjava)
