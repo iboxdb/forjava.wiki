@@ -37,10 +37,15 @@
  [IFunction:] =[F1,F2,F3]
  </nowiki>
 
+     //query
+     box.select( Member.class, "from Member");
+     //query load to memory first, start with *
+     box.select( Member.class, "*from Member");   
+
 ### License
   [ms-pl](http://opensource.org/licenses/MS-PL)
  
 ### More
-   [iBoxDB for.net](http://iboxdb.codeplex.com/)
+   [iBoxDB.NET](http://iboxdb.codeplex.com/)
  
-   [iBoxDB for java](https://github.com/iboxdb/forjava)
+   [iBoxDB.JAVA](https://github.com/iboxdb/forjava)
