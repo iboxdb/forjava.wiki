@@ -1,3 +1,16 @@
+### Getting Started
+    DB db = new DB(1, "");
+    db.ensureTable(Record.class, "Table", "ID");
+    AutoBox box = db.open();
+    //insert
+    box.insert("Table", new Record(1, "Andy"));
+    //select
+    Record o1 = box.selectKey(Record.class, "Table", 1);
+    //update
+    o1.Name = "Kelly";
+    box.update("Table", o1);
+                                
+
 ### Supported Types
     boolean 
     Boolean
