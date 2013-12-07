@@ -1,34 +1,32 @@
-
     Results:
 	threadCount=100000 , batchCount=10
 	MongoDB(Default)
 	Database Transaction Test: None
-	MongoDB Insert&Counting:1000000  AVG:14970 objects/s
-	
+	MongoDB Insert&Counting:1000000  AVG:10521 objects/s
+		
 	iBoxDB(File Mode)
 	Database Transaction Test: Succeeded
-	iBoxDB Insert&Counting:1000000  AVG:19531 objects/s
-	iBoxDB Update:1000000  AVG:12415 objects/s
-	iBoxDB UpdateNoIndex:1000000  AVG:18534 objects/s
-	iBoxDB Delete:1000000  AVG:22624 objects/s
-	
+	iBoxDB Insert&Counting:1000000  AVG:17981 objects/s
+	iBoxDB Update:1000000  AVG:12397 objects/s
+	iBoxDB UpdateNoIndex:1000000  AVG:18744 objects/s
+	iBoxDB Delete:1000000  AVG:22869 objects/s
+		
 	iBoxDB(MemoryMappedFile Mode)
 	Database Transaction Test: Succeeded
-	iBoxDB Insert&Counting:1000000  AVG:39740 objects/s
-	iBoxDB Update:1000000  AVG:19954 objects/s
-	iBoxDB UpdateNoIndex:1000000  AVG:31302 objects/s
-	iBoxDB Delete:1000000  AVG:34161 objects/s
-	
+	iBoxDB Insert&Counting:1000000  AVG:38458 objects/s
+	iBoxDB Update:1000000  AVG:20200 objects/s
+	iBoxDB UpdateNoIndex:1000000  AVG:33119 objects/s
+	iBoxDB Delete:1000000  AVG:33342 objects/s
+		
 	iBoxDB(InMemory Mode)
 	Database Transaction Test: Succeeded
-	iBoxDB Insert&Counting:1000000  AVG:40829 objects/s
-	iBoxDB Update:1000000  AVG:20427 objects/s
-	iBoxDB UpdateNoIndex:1000000  AVG:33298 objects/s
-	iBoxDB Delete:1000000  AVG:34912 objects/s
-
-
-**Code**
-
+	iBoxDB Insert&Counting:1000000  AVG:39132 objects/s
+	iBoxDB Update:1000000  AVG:20226 objects/s
+	iBoxDB UpdateNoIndex:1000000  AVG:35202 objects/s
+	iBoxDB Delete:1000000  AVG:33658 objects/s
+	
+	
+###Code
 	package com;
 	
 	import java.io.IOException;
@@ -44,15 +42,13 @@
 	import iBoxDB.LocalServer.*;
 	import iBoxDB.LocalServer.IO.*;
 	
-	
-	//  iBoxDB for java v1.1
-	//  mongodb-win32-i386-2.4.5  mongo-java-driver-2.11.2.jar
+	//  iBoxDB.java v1.4.1
+	//  mongodb-win32-i386-2.5.4  mongo-java-driver-2.9.3.jar
 	public class BenchmarkDBTest {
 	
 		static int threadCount = 100000;
 		static int batchCount = 10;
-	 
-		
+	
 		public static boolean UseMMAP = false;
 		public static boolean UseMem = false;
 	
@@ -62,20 +58,20 @@
 				System.out.println("threadCount=" + threadCount + " , batchCount="
 						+ batchCount);
 	
-				 System.out.println("MongoDB(Default)");
-				 TestMongoDB();
-				 System.out.println();
-				
-				 System.gc();
-				 System.runFinalization();
-				 Thread.sleep( 1000 * 15 );
-				 
-				 UseMMAP = UseMem = false;
-				 System.out.println("iBoxDB(File Mode)");
-				 TestiBoxDB();
-				 System.out.println();
-				
-				 // -Xmx1024m , following needs more memory
+				System.out.println("MongoDB(Default)");
+				TestMongoDB();
+				System.out.println();
+	
+				System.gc();
+				System.runFinalization();
+				Thread.sleep(1000 * 15);
+	
+				UseMMAP = UseMem = false;
+				System.out.println("iBoxDB(File Mode)");
+				TestiBoxDB();
+				System.out.println();
+	
+				// -Xmx1024m , following needs more memory
 				System.gc();
 				System.runFinalization();
 				UseMMAP = UseMem = false;
@@ -86,8 +82,8 @@
 	
 				System.gc();
 				System.runFinalization();
-				Thread.sleep( 1000 * 15 );
-				 
+				Thread.sleep(1000 * 15);
+	
 				UseMMAP = UseMem = false;
 				UseMem = true;
 				System.out.println("iBoxDB(InMemory Mode)");
@@ -110,10 +106,10 @@
 				Box box2 = db.cube();
 				box2.insert("T1", T1.M(-2, Integer.toString(-2)));
 	
-				List<Map<String, Object>> transaction1 = T1.toArray(box1
-						.select("from T1"));
-				List<Map<String, Object>> transaction2 = T1.toArray(box2
-						.select("from T1"));
+				List<LocalHashMap> transaction1 = T1
+						.toArray(box1.select("from T1"));
+				List<LocalHashMap> transaction2 = T1
+						.toArray(box2.select("from T1"));
 				if (transaction1.size() == 1
 						&& transaction1.get(0).get("_id").equals(-1)
 						&& transaction2.size() == 1
@@ -125,7 +121,6 @@
 				box1.commit().Assert();
 				box2.commit().Assert();
 	
-				
 				long watch = System.currentTimeMillis();
 				final AtomicInteger count = new AtomicInteger(0);
 				ExecutorService pool = CreatePool();
@@ -134,19 +129,19 @@
 					pool.execute(new Runnable() {
 						@Override
 						public void run() {
-							Binder bd = Binder.bind("T1");
-							ArrayList<OPEntity> ops =  new ArrayList<>();
-							for (int i = 0; i < batchCount; i++) {
-								int id = (p * batchCount) + i;
-								ops.add( bd.makeInsert( T1.M(id, Integer.toString(id))) );
+							{
+								Box box = db.cube();
+								for (int i = 0; i < batchCount; i++) {
+									int id = (p * batchCount) + i;
+									box.insert("T1", T1.M(id, Integer.toString(id)));
+								}
+								box.commit().Assert();
 							}
-							db.get().batch(ops.toArray( new OPEntity[ops.size()] )).Assert();
-							
-						    {
-						    	AutoBox box = db.get();
+							{
+								AutoBox box = db.get();
 								int minId = p * batchCount + 0;
 								int maxId = p * batchCount + batchCount;
-								Iterator<Map<String, Object>> reader = box
+								Iterator<LocalHashMap> reader = box
 										.select("from T1 where _id>=? & _id<? order by _id",
 												minId, maxId).iterator();
 								int ti = minId;
@@ -177,11 +172,11 @@
 				int avg = (int) (count.get() / (watch / 1000.0));
 				System.out.println("iBoxDB Insert&Counting:" + count.get()
 						+ "  AVG:" + avg + " objects/s");
-				
-				//----------------------Update------------------			
-				 watch = System.currentTimeMillis();
-				 count.set(0);
-				 pool = CreatePool();
+	
+				// ----------------------Update------------------
+				watch = System.currentTimeMillis();
+				count.set(0);
+				pool = CreatePool();
 				for (int i = 0; i < threadCount; i++) {
 					final int p = i;
 					pool.execute(new Runnable() {
@@ -190,12 +185,12 @@
 							try (Box box = db.cube()) {
 								for (int i = 0; i < batchCount; i++) {
 									int id = (p * batchCount) + i;
-									Binder bd = box.bind("T1", id );
+									Binder bd = box.bind("T1", id);
 									bd.update(bd.select());
 									count.incrementAndGet();
 								}
 								box.commit().Assert();
-							}						
+							}
 						}
 					});
 				}
@@ -206,14 +201,14 @@
 					throw new RuntimeException(count + "  "
 							+ (batchCount * threadCount));
 				}
-				 avg = (int) (count.get() / (watch / 1000.0));
-				System.out.println("iBoxDB Update:" + count.get()
-						+ "  AVG:" + avg + " objects/s");
-				
-				//----------------------UpdateNoIndex------------------			
-				 watch = System.currentTimeMillis();
-				 count.set(0);
-				 pool = CreatePool();
+				avg = (int) (count.get() / (watch / 1000.0));
+				System.out.println("iBoxDB Update:" + count.get() + "  AVG:" + avg
+						+ " objects/s");
+	
+				// ----------------------UpdateNoIndex------------------
+				watch = System.currentTimeMillis();
+				count.set(0);
+				pool = CreatePool();
 				for (int i = 0; i < threadCount; i++) {
 					final int p = i;
 					pool.execute(new Runnable() {
@@ -222,7 +217,7 @@
 							try (Box box = db.cube()) {
 								for (int i = 0; i < batchCount; i++) {
 									int id = (p * batchCount) + i;
-									Binder bd = box.bind("T1", id  );
+									Binder bd = box.bind("T1", id);
 									bd.updateNoIndex(bd.select());
 									count.incrementAndGet();
 								}
@@ -238,13 +233,13 @@
 					throw new RuntimeException(count + "  "
 							+ (batchCount * threadCount));
 				}
-				 avg = (int) (count.get() / (watch / 1000.0));
-				System.out.println("iBoxDB UpdateNoIndex:" + count.get()
-						+ "  AVG:" + avg + " objects/s");
-				//------------------------Delete------------------
-				 watch = System.currentTimeMillis();
-				 count.set(0);
-				 pool = CreatePool();
+				avg = (int) (count.get() / (watch / 1000.0));
+				System.out.println("iBoxDB UpdateNoIndex:" + count.get() + "  AVG:"
+						+ avg + " objects/s");
+				// ------------------------Delete------------------
+				watch = System.currentTimeMillis();
+				count.set(0);
+				pool = CreatePool();
 				for (int i = 0; i < threadCount; i++) {
 					final int p = i;
 					pool.execute(new Runnable() {
@@ -253,7 +248,7 @@
 							try (Box box = db.cube()) {
 								for (int i = 0; i < batchCount; i++) {
 									int id = (p * batchCount) + i;
-									Binder bd = box.bind("T1", id );
+									Binder bd = box.bind("T1", id);
 									bd.delete();
 									count.incrementAndGet();
 								}
@@ -269,29 +264,29 @@
 					throw new RuntimeException(count + "  "
 							+ (batchCount * threadCount));
 				}
-				 avg = (int) (count.get() / (watch / 1000.0));
-				System.out.println("iBoxDB Delete:" + count.get()
-						+ "  AVG:" + avg + " objects/s");
-				
+				avg = (int) (count.get() / (watch / 1000.0));
+				System.out.println("iBoxDB Delete:" + count.get() + "  AVG:" + avg
+						+ " objects/s");
+	
 				try (Box box = db.cube()) {
-					// id = -1 ,-2
-					if ( box.selectCount("from T1") != 2 ){
+					// id = -1 ,-2 from transaction testing
+					if (box.selectCount("from T1") != 2) {
 						throw new RuntimeException("SC");
 					}
-	//				for( Map<String, Object > m : box.select("from T1")  ){
-	//					System.out.println(m.get("_id"));
-	//				}
+					for (Map<String, Object> m : box.select("from T1")) {
+						System.out.println(m.get("_id"));
+					}
 				}
-				
+	
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
 		}
 	
 		public static void TestMongoDB() throws Exception {
-			MongoClient mongo = new MongoClient();
+			Mongo mongo = new Mongo();
 			mongo.dropDatabase("test");
-			DB db = mongo.getDB("test");
+			com.mongodb.DB db = mongo.getDB("test");
 			System.out.print("Database Transaction Test: ");
 			DBCollection coll1 = db.getCollection("T1");
 			coll1.insert(T1.O(-1, Integer.toString(-1)));
@@ -311,7 +306,7 @@
 			}
 	
 			final DBCollection coll = db.getCollection("T1");
-			
+	
 			long watch = System.currentTimeMillis();
 			final AtomicInteger count = new AtomicInteger(0);
 			ExecutorService pool = CreatePool();
@@ -366,36 +361,35 @@
 					+ Integer.toString(count.get()) + "  AVG:"
 					+ Integer.toString(avg) + " objects/s");
 	
-			//---------------Update-----------------------------
-	//		 watch = System.currentTimeMillis();
-	//		 count.set(0);
-	//		 pool = CreatePool();
-	//		for (int i = 0; i < threadCount; i++) {
-	//			final int p = i;
-	//			pool.execute(new Runnable() {
-	//				@Override
-	//				public void run() {
-	//					for (int i = 0; i < batchCount; i++) {
-	//						int id = (p * batchCount) + i;
-	//						count.incrementAndGet();
-	//						BasicDBObject q = new BasicDBObject();
-	//						q.put("_id", id);						
-	//						coll.save(coll.findOne(q));
-	//					}
-	//				}
-	//			});
-	//		}
-	//		pool.shutdown();
-	//		pool.awaitTermination(Integer.MAX_VALUE, TimeUnit.SECONDS);
-	//		watch = System.currentTimeMillis() - watch;
-	//		if (count.get() != (batchCount * threadCount)) {
-	//			throw new Exception(count + "  " + (batchCount * threadCount));
-	//		}
-	//		avg = (int) (count.get() / (watch / 1000.0));
-	//		System.out.println("MongoDB Save:"
-	//				+ Integer.toString(count.get()) + "  AVG:"
-	//				+ Integer.toString(avg) + " objects/s");
-			
+			// ---------------Update-----------------------------
+			// watch = System.currentTimeMillis();
+			// count.set(0);
+			// pool = CreatePool();
+			// for (int i = 0; i < threadCount; i++) {
+			// final int p = i;
+			// pool.execute(new Runnable() {
+			// @Override
+			// public void run() {
+			// for (int i = 0; i < batchCount; i++) {
+			// int id = (p * batchCount) + i;
+			// count.incrementAndGet();
+			// BasicDBObject q = new BasicDBObject();
+			// q.put("_id", id);
+			// coll.save(coll.findOne(q));
+			// }
+			// }
+			// });
+			// }
+			// pool.shutdown();
+			// pool.awaitTermination(Integer.MAX_VALUE, TimeUnit.SECONDS);
+			// watch = System.currentTimeMillis() - watch;
+			// if (count.get() != (batchCount * threadCount)) {
+			// throw new Exception(count + "  " + (batchCount * threadCount));
+			// }
+			// avg = (int) (count.get() / (watch / 1000.0));
+			// System.out.println("MongoDB Save:" + Integer.toString(count.get())
+			// + "  AVG:" + Integer.toString(avg) + " objects/s");
+	
 			mongo.close();
 		}
 	
@@ -429,7 +423,7 @@
 			}
 		}
 	
-		public static class iBoxDBServer extends LocalDatabaseServer { 
+		public static class iBoxDBServer extends LocalDatabaseServer {
 	
 			protected DatabaseConfig BuildDataBaseConfig(long address) {
 				if (UseMem) {
@@ -565,8 +559,7 @@
 	
 				}
 			}
+	
 		}
+	
 	}
-
-
-   
