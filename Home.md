@@ -52,8 +52,10 @@
 
      //query
      box.select( Member.class, "from Member");
-     //query load to memory first, start with *
+     //query load to memory first, start with '*'
      box.select( Member.class, "*from Member");   
+     //selecting tracer, start with '!'
+     box.select( Member.class, "!from Member");  
 
 ### License
   [ms-pl](http://opensource.org/licenses/MS-PL)
