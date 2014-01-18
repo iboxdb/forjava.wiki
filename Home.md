@@ -60,7 +60,7 @@
 ### License
   [ms-pl](http://opensource.org/licenses/MS-PL)
  
-### More
+### Dual Core Application Database
    [iBoxDB.JAVA](https://github.com/iboxdb/forjava)
 
    [iBoxDB.NET](http://iboxdb.codeplex.com/)
