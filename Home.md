@@ -63,5 +63,5 @@
 ### Dual Core Application Database
    [iBoxDB.JAVA](https://github.com/iboxdb/forjava)
 
-   [iBoxDB.NET](http://iboxdb.codeplex.com/)
+   [iBoxDB.NET](https://iboxdb.codeplex.com/)
  
