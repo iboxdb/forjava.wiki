@@ -41,6 +41,23 @@
     Object[]
 
 
+### JSP WebApplication
+    import iBoxDB.LocalServer.*;
+    import iBoxDB.LocalServer.IO.*;
+    import java.io.File; 
+    @WebListener()
+    public class StartListener implements ServletContextListener {
+        @Override
+        public void contextInitialized(ServletContextEvent sce) {
+          DB.root(sce.getServletContext().getRealPath("/DB"));
+          File f = new File(BoxFileStreamConfig.BaseDirectory);
+          if (!f.exists()) {
+             f.mkdir();
+          }
+          System.out.println("DBPath=" + f.getPath());
+        }
+    }
+
 ### Query
  <nowiki>
  from [table] where [condition] order by [field1] desc,[field2] limit [0,10]  
