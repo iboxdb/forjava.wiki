@@ -49,7 +49,8 @@
     public class StartListener implements ServletContextListener {
         @Override
         public void contextInitialized(ServletContextEvent sce) {
-          DB.root(sce.getServletContext().getRealPath("/DB"));
+          String path = sce.getServletContext().getRealPath("/") + "DB" + File.separatorChar;
+          BoxFileStreamConfig.BaseDirectory = path;
           File f = new File(BoxFileStreamConfig.BaseDirectory);
           if (!f.exists()) {
              f.mkdir();
