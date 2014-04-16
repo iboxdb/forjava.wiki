@@ -50,8 +50,8 @@
         @Override
         public void contextInitialized(ServletContextEvent sce) {
           String path = sce.getServletContext().getRealPath("/") + "DB" + File.separatorChar;
-          BoxFileStreamConfig.BaseDirectory = path;
-          File f = new File(BoxFileStreamConfig.BaseDirectory);
+          BoxFileStreamConfig.RootPath = path;
+          File f = new File(BoxFileStreamConfig.RootPath );
           if (!f.exists()) {
              f.mkdir();
           }
