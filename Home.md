@@ -75,11 +75,6 @@
      //selecting tracer, start with '!'
      box.select( Member.class, "!from Member");  
 
-### License
-  [ms-pl](http://opensource.org/licenses/MS-PL)
- 
-### Dual Core Application Database
-   [iBoxDB.JAVA](https://github.com/iboxdb/forjava)
 
-   [iBoxDB.NET](https://iboxdb.codeplex.com/)
+
  
