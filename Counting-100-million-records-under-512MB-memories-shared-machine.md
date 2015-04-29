@@ -34,7 +34,8 @@ db = server.open();
                         tend = end;
                     }
                     lastCount.addAndGet(
-                      db.selectCount("from Record where ID>=? & ID<?", begin, tend));
+                        db.selectCount("from Record where ID>=? & ID<?",
+                            begin, tend));
                     begin += step;
                     System.gc();
                 }
@@ -44,6 +45,6 @@ db = server.open();
     }
 
     protected String getTotal() {
-        return java.text.NumberFormat.getInstance().format(lastCount.get())
+        return NumberFormat.getInstance().format(lastCount.get())
                 + (loading ? "(counting...)" : "");
     }
