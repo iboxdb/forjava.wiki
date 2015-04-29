@@ -7,7 +7,7 @@ server.getConfig().Config.CacheLength
 db = server.open();
 ```
 
-#####Counting
+#####Counting for 100 million records under small(256MB-512MB) memory machine
 
     AtomicLong lastCount = new AtomicLong(0);
     boolean loading = true;
@@ -20,24 +20,21 @@ db = server.open();
                 long end = 0;
                 try (Box box = db.cube()) {
                     for (Local e
-                            : box.select("from Record order by ID limit 0,1")) {
+                         : box.select("from Record order by ID limit 0,1")) {
                         begin = (Long) e.get("ID");
                     }
                     for (Local e
-                            : box.select("from Record limit 0,1")) {
+                         : box.select("from Record limit 0,1")) {
                         end = (Long) e.get("ID") + 1;
                     }
                 } 
-
-                //for 100 million records under small(256MB-512MB) memory machine
                 while ((end + step) > begin) {
                     long tend = begin + step;
                     if (tend > end) {
                         tend = end;
                     }
                     lastCount.addAndGet(
-                            db
-                            .selectCount("from Record where ID>=? & ID<?", begin, tend));
+                      db.selectCount("from Record where ID>=? & ID<?", begin, tend));
                     begin += step;
                     System.gc();
                 }
