@@ -8,7 +8,7 @@ db = server.open();
 ```
 
 #####Counting
-```
+
     AtomicLong lastCount = new AtomicLong(0);
     boolean loading = true;
     public void cacheCount() {
@@ -50,4 +50,3 @@ db = server.open();
         return java.text.NumberFormat.getInstance().format(lastCount.get())
                 + (loading ? "(counting...)" : "");
     }
-```
