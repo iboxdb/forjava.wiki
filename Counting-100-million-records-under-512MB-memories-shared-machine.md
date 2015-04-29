@@ -44,7 +44,7 @@ db = server.open();
         }).start();
     }
 
-    protected String getTotal() {
+    public String getTotal() {
         return NumberFormat.getInstance().format(lastCount.get())
                 + (loading ? "(counting...)" : "");
     }
