@@ -1,0 +1,53 @@
+#####Setting 8MB cache
+```
+DB server = new DB();
+server.getConfig().Config.CacheLength
+         = server.getConfig().Config.mb(8);
+...
+db = server.open();
+```
+
+#####Counting
+```
+    AtomicLong lastCount = new AtomicLong(0);
+    boolean loading = true;
+    public void cacheCount() {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final long step = 10000;
+                long begin = 0;
+                long end = 0;
+                try (Box box = db.cube()) {
+                    for (Local e
+                            : box.select("from Record order by ID limit 0,1")) {
+                        begin = (Long) e.get("ID");
+                    }
+                    for (Local e
+                            : box.select("from Record limit 0,1")) {
+                        end = (Long) e.get("ID") + 1;
+                    }
+                } 
+
+                //for 100 million records under small(256MB-512MB) memory machine
+                while ((end + step) > begin) {
+                    long tend = begin + step;
+                    if (tend > end) {
+                        tend = end;
+                    }
+                    lastCount.addAndGet(
+                            db
+                            .selectCount("from Record where ID>=? & ID<?", begin, tend));
+                    begin += step;
+                    System.gc();
+                }
+                loading = false;
+            }
+        }).start();
+    }
+
+    protected String getTotal() {
+        return java.text.NumberFormat.getInstance().format(lastCount.get())
+                + (loading ? "(counting...)" : "");
+    }
+```
