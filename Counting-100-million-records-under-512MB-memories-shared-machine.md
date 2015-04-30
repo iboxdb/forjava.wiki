@@ -7,7 +7,7 @@ server.getConfig().Config.CacheLength
 db = server.open();
 ```
 
-#####Counting for 100 million records and need to parallel with database Inserts, but under small(256MB-512MB) memory machine.
+#####Counting for 100 million records and need to parallel with multi-threaded database Inserts, but under small(256MB-512MB) memory machine.
 
     AtomicLong lastCount = new AtomicLong(0);
     boolean loading = true;
