@@ -1,1 +1,1 @@
-Welcome to the forjava wiki!
+[[Counting 100 million records under 512MB memories shared machine]]
