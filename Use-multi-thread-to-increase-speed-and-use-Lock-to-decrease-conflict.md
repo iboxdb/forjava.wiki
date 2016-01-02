@@ -116,3 +116,13 @@ public class MainClass {
     }
 }
 ```
+
+Key Code
+
+```
+synchronized (region.intern()) {
+  try (Box box = auto.cube()) {
+    ...
+  }
+}
+```
