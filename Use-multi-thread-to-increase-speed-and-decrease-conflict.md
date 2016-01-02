@@ -1,4 +1,4 @@
-example: GroupBy is slow, sometimes you need realtime number when each new Record inserted. Use multi-thread can increase speed and decrease conflict.
+example: GroupBy is slow, sometimes you need realtime numbers when each new Record inserted. Use multi-thread can increase speed and decrease conflict.
 
 ````
 import iBoxDB.LocalServer.*;
