@@ -120,3 +120,11 @@ public class MainClass {
 }
 
 ````
+
+Key Code
+```
+public Future<?> put(Object region, Runnable task) {
+  int pos = Math.abs(region.hashCode()) % ess.length;
+  return ess[pos].submit(task);
+}
+threadRegion.put(region, () -> { ... })
