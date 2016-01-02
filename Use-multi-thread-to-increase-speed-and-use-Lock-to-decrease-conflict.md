@@ -14,7 +14,6 @@ public class MainClass {
 
         public ThreadRegion(int length) {
             ess = Executors.newFixedThreadPool(length);
-
         }
 
         public Future<?> put(Runnable task) {
@@ -24,7 +23,6 @@ public class MainClass {
         public void close() {
             ess.shutdown();
         }
-
     }
 
     public static void main(String[] args) throws Exception {
@@ -120,6 +118,9 @@ public class MainClass {
 Key Code
 
 ```
+public Future<?> put(Runnable task) {
+  return ess.submit(task);
+}
 synchronized (region.intern()) {
   try (Box box = auto.cube()) {
     ...
