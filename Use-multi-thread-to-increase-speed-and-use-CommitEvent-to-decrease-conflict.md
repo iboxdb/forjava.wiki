@@ -114,13 +114,21 @@ public class MainClass {
 }
 ```
 
-Key Code
+[SS-Transaction](#transaction)
 
 ```
+try (Box box = auto.cube()) {
+  //Application Point
+  //MVCC-based database Snapshot isolation
+  ...
+  box.commit(() -> {
+     //Database Point
+     //Lock-based database Serializable isolation
+     ...
+  });
+}
+
 public Future<?> put(Runnable task) {
   return ess.submit(task);
 }
-box.commit(() -> {
-   ...
-});
 ```
