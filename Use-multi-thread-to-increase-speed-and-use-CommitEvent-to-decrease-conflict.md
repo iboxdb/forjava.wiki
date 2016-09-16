@@ -114,7 +114,7 @@ public class MainClass {
 }
 ```
 
-[SS-Transaction](#transaction)
+[SS-Transaction](#transaction "transaction")
 
 ```
 try (Box box = auto.cube()) {
