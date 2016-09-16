@@ -114,7 +114,7 @@ public class MainClass {
 }
 ```
 
-[SS-Transaction](#transaction "transaction")
+<a id="transaction">SS-Transaction</a>
 
 ```
 try (Box box = auto.cube()) {
