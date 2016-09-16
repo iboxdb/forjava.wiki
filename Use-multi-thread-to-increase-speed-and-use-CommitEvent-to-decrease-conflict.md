@@ -114,7 +114,7 @@ public class MainClass {
 }
 ```
 
-#### <a id="transaction"></a>SS-Transaction
+#### SS-Transaction
 
 ```
 try (Box box = auto.cube()) {
