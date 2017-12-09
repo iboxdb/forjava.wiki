@@ -1,6 +1,6 @@
 example: GroupBy is slow, sometimes you need realtime numbers when each new Record inserted. Use multi-thread can increase speed and use CommitEvent can decrease conflict.
 
-```
+```java
 import iBoxDB.LocalServer.*;
 import java.text.NumberFormat;
 import java.util.Random;
@@ -116,7 +116,7 @@ public class MainClass {
 
 #### SS-Transaction
 
-```
+```java
 try (Box box = auto.cube()) {
   //Application Point
   //MVCC-based database Snapshot isolation
