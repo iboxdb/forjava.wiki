@@ -117,7 +117,7 @@ public class MainClass {
 
 Key Code
 
-```
+```java
 public Future<?> put(Runnable task) {
   return ess.submit(task);
 }
