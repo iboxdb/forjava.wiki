@@ -1,6 +1,6 @@
 example: GroupBy is slow, sometimes you need realtime numbers when each new Record inserted. Use multi-thread can increase speed and decrease conflict.
 
-````
+```java
 import iBoxDB.LocalServer.*;
 import java.text.NumberFormat;
 import java.util.Random;
@@ -119,11 +119,12 @@ public class MainClass {
     }
 }
 
-````
+```
 
 Key Code
-```
+```java
 public Future<?> put(Object region, Runnable task) {
+  // use hashCode() 
   int pos = Math.abs(region.hashCode()) % ess.length;
   return ess[pos].submit(task);
 }
