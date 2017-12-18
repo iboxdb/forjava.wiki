@@ -1,5 +1,5 @@
-#####Setting 8MB cache
-```
+##### Setting 8MB cache
+```java
 DB server = new DB();
 server.getConfig().Config.CacheLength
          = server.getConfig().Config.mb(8);
@@ -7,8 +7,9 @@ server.getConfig().Config.CacheLength
 db = server.open();
 ```
 
-#####Counting for 100 million records and need to parallel with multi-threaded database Inserts, but under small(256MB-512MB) memory machine.
+##### Counting for 100 million records and need to parallel with multi-threaded database Inserts, but under small(256MB-512MB) memory machine.
 
+```java
     AtomicLong lastCount = new AtomicLong(0);
     boolean loading = true;
     public void cacheCount() {
@@ -16,6 +17,7 @@ db = server.open();
             @Override
             public void run() {
                 final long step = 10000;
+                //first and last Ids
                 long begin = 0;
                 long end = 0;
                 try (Box box = db.cube()) {
@@ -28,6 +30,7 @@ db = server.open();
                         end = (Long) e.get("ID") + 1;
                     }
                 } 
+                //counting
                 while ((end + step) > begin) {
                     long tend = begin + step;
                     if (tend > end) {
@@ -48,3 +51,4 @@ db = server.open();
         return NumberFormat.getInstance().format(lastCount.get())
                 + (loading ? "(counting...)" : "");
     }
+```
