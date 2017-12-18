@@ -1,6 +1,6 @@
 example: GroupBy is slow, sometimes you need realtime numbers when each new Record inserted. Use multi-thread can increase speed and use Lock can decrease conflict.
 
-```
+```java
 import iBoxDB.LocalServer.*;
 import java.text.NumberFormat;
 import java.util.Random;
@@ -121,6 +121,7 @@ Key Code
 public Future<?> put(Runnable task) {
   return ess.submit(task);
 }
+//use synchronized 
 synchronized (region.intern()) {
   try (Box box = auto.cube()) {
     ...
