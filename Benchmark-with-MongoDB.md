@@ -1,4 +1,7 @@
-#### VM 2cores + 8G, Ubuntu 18.04, Results:
+### Test Result:
+##### VM 2cores + 8G
+##### iBoxDB  v2.8.3
+##### MongoDB v4.0 mongodb-linux-x86_64-ubuntu1604-4.0.0,  mongodb-driver-3.8.0.jar
 
 ```sql
 threadCount=100000 , batchCount=10
@@ -23,3 +26,6 @@ iBoxDB Delete:1000000  AVG:64729 objects/s
 MongoDB(Default)
 MongoDB Insert:1000000  AVG:30067 objects/s
 ```
+
+[Test Source Code](https://github.com/iboxdb/forjava/blob/master/benchmark/BenchmarkDBTest.java)
+
