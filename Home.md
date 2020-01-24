@@ -6,4 +6,6 @@
 
 [[Use multi thread to increase speed and use CommitEvent to decrease conflict]]
 
+[[Benchmark with MySQL]]
+
 [[Benchmark with MongoDB]]
