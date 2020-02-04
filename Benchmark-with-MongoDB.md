@@ -1,6 +1,6 @@
 ### Test Result:
 ##### VM 2cores + 8G
-##### iBoxDB  v2.8.3
+##### iBoxDB.Java  v2.8.3
 ##### MongoDB v4.0 mongodb-linux-x86_64-ubuntu1604-4.0.0,  mongodb-driver-3.8.0.jar
 
 ```sql
