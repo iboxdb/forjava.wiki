@@ -2,7 +2,7 @@
 
 **VM 2cores + 8G**
 
-**iBoxDB v2.15**
+**iBoxDB.Java v2.15**
 
 **mysql-8.0.19-linux-x86_64-minimal , mysql-connector-java-8.0.19.jar**
 
