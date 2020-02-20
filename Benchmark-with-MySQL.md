@@ -24,5 +24,5 @@ MySQL  Delete: 1,000,000 AVG: 6,044 objects/s
 ```
 
 
-[Test Source Code](https://github.com/iboxdb/forjava/blob/master/benchmark/BenchmarkDBTestMySQL.java)
+[Test Source Code](https://github.com/iboxdb/teadb)
 
