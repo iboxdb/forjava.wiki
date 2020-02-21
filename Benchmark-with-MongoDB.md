@@ -4,7 +4,7 @@
 
 #### Transaction with IO Test
 ##### iBoxDB.Java  v2.8.3
-##### MongoDB v4.0 mongodb-linux-x86_64-ubuntu1604-4.0.0,  mongodb-driver-3.8.0.jar
+##### mongodb-linux-x86_64-ubuntu1604-4.0.0,  mongodb-driver-3.8.0.jar
 
 ```sql
 threadCount=100000 , batchCount=10
@@ -35,6 +35,8 @@ MongoDB Insert:1000000  AVG:30067 objects/s
 
 
 #### No Transaction Test
+##### iBoxDB.Java  v2.15
+##### mongodb-linux-x86_64-rhel70-4.2.3, mongodb-driver-sync
 ```sql
 threadCount= 100,000 batchCount= 10 reinterationSelect= 3 
  
