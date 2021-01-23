@@ -1,7 +1,10 @@
 example: GroupBy is slow, sometimes you need realtime numbers when each new Record inserted. Use multi-thread can increase speed and use CommitEvent can decrease conflict.
 
 ```java
-import iBoxDB.LocalServer.*;
+package example;
+
+import iboxdb.localserver.*;
+import java.io.File;
 import java.text.NumberFormat;
 import java.util.Random;
 import java.util.concurrent.*;
@@ -28,12 +31,21 @@ public class MainClass {
     public static void main(String[] args) throws Exception {
         int taskCount = 10000;
         int batchCount = 10;
-        iBoxDB.LocalServer.BoxSystem.DBDebug.DeleteDBFiles(1, "/tmp/");
-        try (DB server = new DB(1, "/tmp/")) {
-            server.getConfig()
-                    .ensureTable(Record.class, "Record", "id")
-                    .ensureTable(RegionCount.class, "RegionCount", "region");
-            AutoBox auto = server.open();
+
+        String path = "../DATA_TEST";
+        new File(path).mkdirs();
+        System.out.println("Path: " + new File(path).getAbsolutePath());
+        DB.root(path);
+        BoxSystem.DBDebug.DeleteDBFiles(1);
+
+        DB db = new DB(1);
+        db.getConfig()
+                .ensureTable(Record.class, "Record", "id")
+                .ensureTable(RegionCount.class, "RegionCount", "region");
+
+        try (Database _tmp = db.open().getDatabase()) {
+
+            AutoBox auto = db.open();
 
             ThreadRegion threadRegion = new ThreadRegion(11);
             Random random = new Random();
@@ -48,12 +60,12 @@ public class MainClass {
                         for (int j = 0; j < batchCount; j++) {
                             int id = (int) box.newId(0, 1);
                             Record r = new Record(id, "Game-" + id, region);
-                            box.bind("Record").insert(r);
+                            box.d("Record").insert(r);
 
                         }
                         CommitResult cr = box.commit(
                                 () -> {
-                                    Binder bindRC = box.bind("RegionCount", region);
+                                    Binder bindRC = box.d("RegionCount", region);
                                     RegionCount rc = bindRC.select(RegionCount.class);
                                     if (rc == null) {
                                         rc = new RegionCount();
@@ -95,8 +107,10 @@ public class MainClass {
     }
 
     public static class Record {
+
         public Record() {
         }
+
         public Record(int id, String name, String region) {
             this.id = id;
             this.name = name;
@@ -108,6 +122,7 @@ public class MainClass {
     }
 
     public static class RegionCount {
+
         public String region;
         public long count;
     }
