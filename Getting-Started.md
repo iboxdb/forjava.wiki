@@ -1,4 +1,6 @@
 ### Getting Started
+
+```java
     DB db = new DB();
     db.ensureTable(Record.class, "table", "id");
     AutoBox auto = db.open();
@@ -9,9 +11,11 @@
     //update
     o1.name = "Kelly";
     auto.update("Table", o1);
-                                
+```                                
 
 ### Supported Types
+
+```java
     boolean 
     Boolean
     byte 
@@ -39,9 +43,11 @@
     byte[]
     HashMap<String,Object>
     Object[]
-
+```
 
 ### JSP WebApplication
+
+```java
     import iboxdb.localserver.*;
     import iboxdb.localserver.io.*;
     import java.io.File; 
@@ -58,6 +64,7 @@
           System.out.println("DBPath=" + f.getPath());
         }
     }
+```
 
 ### Query
  <nowiki>
@@ -68,13 +75,14 @@
  [IFunction:] =[F1,F2,F3]
  </nowiki>
 
+```java
      //query
      box.select( Member.class, "from Member");
      //query load to memory first, start with '*'
      box.select( Member.class, "*from Member");   
      //selecting tracer, start with '!'
      box.select( Member.class, "!from Member");  
-
+```
 
 
  
