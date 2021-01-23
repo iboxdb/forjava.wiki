@@ -1,4 +1,4 @@
-example: GroupBy is slow, sometimes you need realtime numbers when each new Record inserted. Use multi-thread can increase speed and use CommitEvent can decrease conflict.
+example: GroupBy is slow, sometimes you need realtime numbers when each new Record inserted. Use **multi-thread** can increase speed and use **CommitEvent** can decrease conflict.
 
 ```java
 package example;
