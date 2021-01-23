@@ -1,4 +1,4 @@
-
+**Version 3.0**
 
 [[Use multi thread to increase speed and decrease conflict]]
 
@@ -12,7 +12,9 @@
 
 
 
-**Version 2.X OLD**
+***
+
+**Version 2.X**
 
 [[Benchmark with MySQL]]
 
