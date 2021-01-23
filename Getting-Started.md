@@ -1,14 +1,14 @@
 ### Getting Started
-    DB db = new DB(1, "");
-    db.ensureTable(Record.class, "Table", "ID");
-    AutoBox box = db.open();
+    DB db = new DB();
+    db.ensureTable(Record.class, "table", "id");
+    AutoBox auto = db.open();
     //insert
-    box.insert("Table", new Record(1, "Andy"));
+    auto.insert("table", new Record(1L, "Andy"));
     //select
-    Record o1 = box.selectKey(Record.class, "Table", 1);
+    Record o1 = auto.get(Record.class, "table", 1L);
     //update
-    o1.Name = "Kelly";
-    box.update("Table", o1);
+    o1.name = "Kelly";
+    auto.update("Table", o1);
                                 
 
 ### Supported Types
@@ -42,8 +42,8 @@
 
 
 ### JSP WebApplication
-    import iBoxDB.LocalServer.*;
-    import iBoxDB.LocalServer.IO.*;
+    import iboxdb.localserver.*;
+    import iboxdb.localserver.io.*;
     import java.io.File; 
     @WebListener()
     public class StartListener implements ServletContextListener {
